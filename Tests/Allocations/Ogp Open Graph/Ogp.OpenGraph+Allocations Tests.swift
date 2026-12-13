@@ -23,10 +23,10 @@
             let tag = try IETF.RFC.`5646`.Tag("en-GB")
             let locale = try Ogp.OpenGraph.Locale(tag)
             Self.record("Ogp.OpenGraph.Locale.init(_:)", expected: 0) {
-                Benchmark.consume(try? Ogp.OpenGraph.Locale(tag))
+                do throws(Ogp.OpenGraph.Locale.Error) { Benchmark.consume(try Ogp.OpenGraph.Locale(tag)) } catch {}
             }
             Self.record("Ogp.OpenGraph.Locale.init(_:)", expected: 4) {
-                Benchmark.consume(try? Ogp.OpenGraph.Locale("en_GB"))
+                do throws(Ogp.OpenGraph.Locale.Error) { Benchmark.consume(try Ogp.OpenGraph.Locale("en_GB")) } catch {}
             }
             Self.record("Ogp.OpenGraph.Locale.description", expected: 1) {
                 Benchmark.consume(locale.description)
@@ -56,7 +56,7 @@
                 Benchmark.consume(object.pairs)
             }
             Self.record("Ogp.OpenGraph.Object.init(pairs:)", expected: 37) {
-                Benchmark.consume(try? Ogp.OpenGraph.Object(pairs: pairs))
+                do throws(Ogp.OpenGraph.Error) { Benchmark.consume(try Ogp.OpenGraph.Object(pairs: pairs)) } catch {}
             }
         }
     }
