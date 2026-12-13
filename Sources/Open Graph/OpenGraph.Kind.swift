@@ -1,20 +1,20 @@
-extension Ogp.OpenGraph {
+extension OpenGraph {
 
     public enum Kind: Sendable, Hashable {
 
         case website
 
-        case article(Ogp.OpenGraph.Article)
+        case article(OpenGraph.Article)
 
-        case book(Ogp.OpenGraph.Book)
+        case book(OpenGraph.Book)
 
-        case profile(Ogp.OpenGraph.Profile)
+        case profile(OpenGraph.Profile)
 
         case other(String)
     }
 }
 
-extension Ogp.OpenGraph.Kind {
+extension OpenGraph.Kind {
 
     public var name: String {
         switch self {

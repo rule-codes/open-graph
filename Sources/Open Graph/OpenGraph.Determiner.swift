@@ -1,4 +1,4 @@
-extension Ogp.OpenGraph {
+extension OpenGraph {
 
     public enum Determiner: Sendable, Hashable, CaseIterable {
 
@@ -14,7 +14,7 @@ extension Ogp.OpenGraph {
     }
 }
 
-extension Ogp.OpenGraph.Determiner: CustomStringConvertible {
+extension OpenGraph.Determiner: CustomStringConvertible {
 
     public var description: String {
         switch self {
@@ -27,7 +27,7 @@ extension Ogp.OpenGraph.Determiner: CustomStringConvertible {
     }
 }
 
-extension Ogp.OpenGraph.Determiner {
+extension OpenGraph.Determiner {
 
     public init?(_ content: some StringProtocol) {
         guard let value = Self.allCases.first(where: { $0.description == content }) else { return nil }

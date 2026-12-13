@@ -1,41 +1,41 @@
-extension Ogp.OpenGraph {
+extension OpenGraph {
 
     public struct Object: Sendable, Hashable {
 
         public var title: String
 
-        public var kind: Ogp.OpenGraph.Kind
+        public var kind: OpenGraph.Kind
 
-        public var images: [Ogp.OpenGraph.Image]
+        public var images: [OpenGraph.Image]
 
         public var url: IETF.RFC.`3986`.URI
 
         public var description: String?
 
-        public var determiner: Ogp.OpenGraph.Determiner?
+        public var determiner: OpenGraph.Determiner?
 
-        public var locale: Ogp.OpenGraph.Locale?
+        public var locale: OpenGraph.Locale?
 
-        public var alternateLocales: [Ogp.OpenGraph.Locale]
+        public var alternateLocales: [OpenGraph.Locale]
 
         public var siteName: String?
 
-        public var audio: [Ogp.OpenGraph.Audio]
+        public var audio: [OpenGraph.Audio]
 
-        public var videos: [Ogp.OpenGraph.Video]
+        public var videos: [OpenGraph.Video]
 
         public init(
             title: String,
-            kind: Ogp.OpenGraph.Kind,
-            images: [Ogp.OpenGraph.Image],
+            kind: OpenGraph.Kind,
+            images: [OpenGraph.Image],
             url: IETF.RFC.`3986`.URI,
             description: String? = nil,
-            determiner: Ogp.OpenGraph.Determiner? = nil,
-            locale: Ogp.OpenGraph.Locale? = nil,
-            alternateLocales: [Ogp.OpenGraph.Locale] = [],
+            determiner: OpenGraph.Determiner? = nil,
+            locale: OpenGraph.Locale? = nil,
+            alternateLocales: [OpenGraph.Locale] = [],
             siteName: String? = nil,
-            audio: [Ogp.OpenGraph.Audio] = [],
-            videos: [Ogp.OpenGraph.Video] = []
+            audio: [OpenGraph.Audio] = [],
+            videos: [OpenGraph.Video] = []
         ) {
             self.title = title
             self.kind = kind

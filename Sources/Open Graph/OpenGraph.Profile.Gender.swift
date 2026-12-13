@@ -1,4 +1,4 @@
-extension Ogp.OpenGraph.Profile {
+extension OpenGraph.Profile {
 
     public enum Gender: Sendable, Hashable, CaseIterable {
 
@@ -8,7 +8,7 @@ extension Ogp.OpenGraph.Profile {
     }
 }
 
-extension Ogp.OpenGraph.Profile.Gender: CustomStringConvertible {
+extension OpenGraph.Profile.Gender: CustomStringConvertible {
 
     public var description: String {
         switch self {
@@ -18,7 +18,7 @@ extension Ogp.OpenGraph.Profile.Gender: CustomStringConvertible {
     }
 }
 
-extension Ogp.OpenGraph.Profile.Gender {
+extension OpenGraph.Profile.Gender {
 
     public init?(_ content: some StringProtocol) {
         guard let value = Self.allCases.first(where: { $0.description == content }) else { return nil }

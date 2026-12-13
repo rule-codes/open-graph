@@ -1,4 +1,4 @@
-extension Ogp.OpenGraph {
+extension OpenGraph {
 
     public struct Audio: Sendable, Hashable {
 

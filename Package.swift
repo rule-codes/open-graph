@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "ogp-me-open-graph",
+    name: "open-graph",
     platforms: [
         .macOS(.v27),
         .iOS(.v27),
@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Ogp Open Graph", targets: ["Ogp Open Graph"])
+        .library(name: "Open Graph", targets: ["Open Graph"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc-2045", branch: "main", traits: ["Coder"]),
@@ -23,7 +23,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "Ogp Open Graph",
+            name: "Open Graph",
             dependencies: [
                 .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
@@ -33,9 +33,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Ogp Open Graph Tests",
+            name: "Open Graph Tests",
             dependencies: [
-                .target(name: "Ogp Open Graph")
+                .target(name: "Open Graph")
             ]
         ),
     ],

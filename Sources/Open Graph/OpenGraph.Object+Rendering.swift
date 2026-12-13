@@ -1,9 +1,9 @@
-extension Ogp.OpenGraph.Object {
+extension OpenGraph.Object {
 
-    public var pairs: [Ogp.OpenGraph.Pair] {
-        var pairs: [Ogp.OpenGraph.Pair] = []
+    public var pairs: [OpenGraph.Pair] {
+        var pairs: [OpenGraph.Pair] = []
         func add(_ property: String, _ content: String?) {
-            if let content { pairs.append(Ogp.OpenGraph.Pair(property, content)) }
+            if let content { pairs.append(OpenGraph.Pair(property, content)) }
         }
         add("og:title", title)
         add("og:type", kind.name)

@@ -1,16 +1,16 @@
-extension Ogp.OpenGraph {
+extension OpenGraph {
 
     public struct Locale: Sendable, Hashable {
 
         public let tag: IETF.RFC.`5646`.Tag
 
-        public init(_ tag: IETF.RFC.`5646`.Tag) throws(Ogp.OpenGraph.Locale.Error) {
+        public init(_ tag: IETF.RFC.`5646`.Tag) throws(OpenGraph.Locale.Error) {
             guard tag.script == nil, tag.variants.isEmpty, tag.extensions.isEmpty, tag.privateUse.isEmpty
             else { throw .form(tag) }
             self.tag = tag
         }
 
-        public init(_ text: some StringProtocol) throws(Ogp.OpenGraph.Locale.Error) {
+        public init(_ text: some StringProtocol) throws(OpenGraph.Locale.Error) {
             guard !text.utf8.contains(0x2D) else { throw .hyphen(String(text)) }
             let tag: IETF.RFC.`5646`.Tag
             do throws(IETF.RFC.`5646`.Error) {
@@ -23,7 +23,7 @@ extension Ogp.OpenGraph {
     }
 }
 
-extension Ogp.OpenGraph.Locale: CustomStringConvertible {
+extension OpenGraph.Locale: CustomStringConvertible {
 
     public var description: String {
         String(decoding: tag.value.utf8.lazy.map { $0 == 0x2D ? 0x5F : $0 }, as: UTF8.self)

@@ -1,6 +1,6 @@
-extension Ogp.OpenGraph {
+extension OpenGraph {
 
-    public struct Video: Sendable, Hashable {
+    public struct Image: Sendable, Hashable {
 
         public var url: IETF.RFC.`3986`.URI
 
@@ -12,18 +12,22 @@ extension Ogp.OpenGraph {
 
         public var height: Cardinal?
 
+        public var alt: String?
+
         public init(
             _ url: IETF.RFC.`3986`.URI,
             secureURL: IETF.RFC.`3986`.URI? = nil,
             type: IETF.RFC.`2045`.ContentType? = nil,
             width: Cardinal? = nil,
-            height: Cardinal? = nil
+            height: Cardinal? = nil,
+            alt: String? = nil
         ) {
             self.url = url
             self.secureURL = secureURL
             self.type = type
             self.width = width
             self.height = height
+            self.alt = alt
         }
     }
 }

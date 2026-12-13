@@ -1,8 +1,8 @@
-import Ogp_Open_Graph
+import Open_Graph
 import Testing
 
 @Suite
-struct `Ogp.OpenGraph.Locale Tests` {
+struct `OpenGraph.Locale Tests` {
 
     @Test(arguments: [
         ("en_US", "en_US"),
@@ -14,13 +14,13 @@ struct `Ogp.OpenGraph.Locale Tests` {
     func `a locale reads as an RFC 5646 tag and writes back in the protocol's form`(
         _ text: String,
         _ written: String
-    ) throws(Ogp.OpenGraph.Locale.Error) {
-        #expect(try Ogp.OpenGraph.Locale(text).description == written)
+    ) throws(OpenGraph.Locale.Error) {
+        #expect(try OpenGraph.Locale(text).description == written)
     }
 
     @Test
     func `a locale holds the tag of its language and region`() throws {
-        let locale = try Ogp.OpenGraph.Locale("en_GB")
+        let locale = try OpenGraph.Locale("en_GB")
         #expect(locale.tag == (try IETF.RFC.`5646`.Tag("en-GB")))
         #expect(locale.tag.value == "en-GB")
         #expect(locale.tag.region != nil)
@@ -28,12 +28,12 @@ struct `Ogp.OpenGraph.Locale Tests` {
 
     @Test
     func `a hyphen, a subtag the form cannot carry, or text that is no tag is refused`() throws {
-        #expect(throws: Ogp.OpenGraph.Locale.Error.hyphen("en-US")) { _ = try Ogp.OpenGraph.Locale("en-US") }
+        #expect(throws: OpenGraph.Locale.Error.hyphen("en-US")) { _ = try OpenGraph.Locale("en-US") }
         let script = try IETF.RFC.`5646`.Tag("zh-Hant-TW")
-        #expect(throws: Ogp.OpenGraph.Locale.Error.form(script)) { _ = try Ogp.OpenGraph.Locale("zh_Hant_TW") }
-        #expect(throws: Ogp.OpenGraph.Locale.Error.form(script)) { _ = try Ogp.OpenGraph.Locale(script) }
-        do throws(Ogp.OpenGraph.Locale.Error) {
-            _ = try Ogp.OpenGraph.Locale("e")
+        #expect(throws: OpenGraph.Locale.Error.form(script)) { _ = try OpenGraph.Locale("zh_Hant_TW") }
+        #expect(throws: OpenGraph.Locale.Error.form(script)) { _ = try OpenGraph.Locale(script) }
+        do throws(OpenGraph.Locale.Error) {
+            _ = try OpenGraph.Locale("e")
             Issue.record("e was read")
         } catch {
             guard case .tag = error else {

@@ -1,4 +1,4 @@
-extension Ogp.OpenGraph {
+extension OpenGraph {
 
     public struct Profile: Sendable, Hashable {
 
