@@ -1,6 +1,6 @@
 extension OpenGraph.Locale {
 
-    public enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Equatable {
 
         case tag(IETF.RFC.`5646`.Error)
 
@@ -9,3 +9,5 @@ extension OpenGraph.Locale {
         case hyphen(String)
     }
 }
+
+extension OpenGraph.Locale.Error: Swift.Hashable {}
