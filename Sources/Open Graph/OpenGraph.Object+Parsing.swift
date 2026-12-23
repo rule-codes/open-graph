@@ -244,9 +244,9 @@ extension OpenGraph.Object.Reader {
         }
     }
 
-    static func dateTime(_ p: OpenGraph.Pair) throws(OpenGraph.Error) -> ISO.`8601`.DateTime {
-        do throws(ISO.`8601`.DateTime.Parser.Error) {
-            return try ISO.`8601`.DateTime(p.content)
+    static func dateTime(_ p: OpenGraph.Pair) throws(OpenGraph.Error) -> ISO.`8601`.`1`.DateTime {
+        do throws(ISO.`8601`.`1`.DateTime.Parser.Error) {
+            return try ISO.`8601`.`1`.DateTime(p.content)
         } catch {
             throw invalid(p)
         }

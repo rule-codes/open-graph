@@ -88,7 +88,7 @@ extension `OpenGraph.Object Tests`.Test.Unit {
     @Test
     func `an article writes its properties after the optional metadata`() throws {
         let article = OpenGraph.Article(
-            publishedTime: try ISO.`8601`.DateTime(year: 2026, month: 11, day: 30, hour: 9, minute: 15),
+            publishedTime: try ISO.`8601`.`1`.DateTime(year: 2026, month: 11, day: 30, hour: 9, minute: 15),
             authors: [
                 try `OpenGraph.Object Tests`.uri("https://example.com/people/ada"),
                 try `OpenGraph.Object Tests`.uri("https://example.com/people/grace"),
@@ -144,7 +144,7 @@ extension `OpenGraph.Object Tests`.Test.Unit {
                 OpenGraph.Book(
                     authors: [url],
                     isbn: "978-3-16-148410-0",
-                    releaseDate: try ISO.`8601`.DateTime(year: 1843, month: 9, day: 1),
+                    releaseDate: try ISO.`8601`.`1`.DateTime(year: 1843, month: 9, day: 1),
                     tags: ["engines"]
                 )
             ),
@@ -184,7 +184,7 @@ extension `OpenGraph.Object Tests`.Test.Unit {
             return
         }
         #expect(article.tags == ["early"])
-        #expect(article.publishedTime == (try ISO.`8601`.DateTime(year: 2026, month: 11, day: 30, hour: 9)))
+        #expect(article.publishedTime == (try ISO.`8601`.`1`.DateTime(year: 2026, month: 11, day: 30, hour: 9)))
     }
 }
 
