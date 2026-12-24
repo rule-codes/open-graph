@@ -5,7 +5,8 @@ extension OpenGraph {
         public let tag: IETF.RFC.`5646`.Tag
 
         public init(_ tag: IETF.RFC.`5646`.Tag) throws(OpenGraph.Locale.Error) {
-            guard tag.script == nil, tag.variants.isEmpty, tag.extensions.isEmpty, tag.privateUse.isEmpty
+            guard tag.language != nil, tag.extendedLanguages.isEmpty, tag.script == nil, tag.variants.isEmpty, tag.extensions.isEmpty,
+                tag.privateUse.isEmpty, tag.unlisted.isEmpty
             else { throw .form(tag) }
             self.tag = tag
         }
