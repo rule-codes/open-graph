@@ -22,10 +22,13 @@
         func `A locale from a tag and from text`() throws {
             let tag = try IETF.RFC.`5646`.Tag("en-GB")
             let locale = try OpenGraph.Locale(tag)
-            Self.record("OpenGraph.Locale.init(_:)", expected: 0) {
+            Self.record("OpenGraph.Locale.init(_: IETF.RFC.`5646`.Tag)", expected: 0) {
                 do throws(OpenGraph.Locale.Error) { Benchmark.consume(try OpenGraph.Locale(tag)) } catch {}
             }
-            Self.record("OpenGraph.Locale.init(_:)", expected: 4) {
+            let parse = Self.calls("IETF.RFC.5646.Tag.init(_:)") {
+                do throws(IETF.RFC.`5646`.Error) { Benchmark.consume(try IETF.RFC.`5646`.Tag("en-GB")) } catch {}
+            }
+            Self.record("OpenGraph.Locale.init(_: some StringProtocol)", expected: parse) {
                 do throws(OpenGraph.Locale.Error) { Benchmark.consume(try OpenGraph.Locale("en_GB")) } catch {}
             }
             Self.record("OpenGraph.Locale.description", expected: 1) {

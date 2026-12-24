@@ -12,9 +12,12 @@ extension OpenGraph {
 
         public init(_ text: some StringProtocol) throws(OpenGraph.Locale.Error) {
             guard !text.utf8.contains(0x2D) else { throw .hyphen(String(text)) }
+            let hyphenated = String(unsafeUninitializedCapacity: text.utf8.count) { buffer in
+                unsafe buffer.initialize(from: text.utf8.lazy.map { $0 == 0x5F ? 0x2D : $0 }).index
+            }
             let tag: IETF.RFC.`5646`.Tag
             do throws(IETF.RFC.`5646`.Error) {
-                tag = try IETF.RFC.`5646`.Tag(String(decoding: text.utf8.lazy.map { $0 == 0x5F ? 0x2D : $0 }, as: UTF8.self))
+                tag = try IETF.RFC.`5646`.Tag(hyphenated)
             } catch {
                 throw .tag(error)
             }
