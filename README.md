@@ -1,6 +1,6 @@
 # open-graph
 
-Use this package when a page must carry Open Graph metadata, the protocol published at ogp.me, or when you read that metadata from a page, and import the Ogp Open Graph product, whose types live under Ogp.OpenGraph, the protocol under its home ogp.me.
+Use this package when a page must carry Open Graph metadata, the protocol published at ogp.me, or when you read that metadata from a page, and import the Open Graph product, whose types live under OpenGraph.
 
 Class: standard.
 
