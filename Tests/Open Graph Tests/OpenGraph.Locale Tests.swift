@@ -43,7 +43,9 @@ struct `OpenGraph.Locale Tests` {
         }
     }
 
-    @Test(arguments: ["x_whatever", "i_klingon", "zh_min_nan", "zh_yue", "en_UK"])
+    @Test(arguments: [
+        "x_whatever", "i_klingon", "zh_min_nan", "zh_yue", "zh_Hant", "de_1996", "en_a_bbb", "en_x_whatever", "en_UK",
+    ])
     func `a tag the form cannot carry is refused`(_ text: String) throws {
         let tag = try IETF.RFC.`5646`.Tag(String(text.map { $0 == "_" ? "-" : $0 }))
         #expect(throws: OpenGraph.Locale.Error.form(tag)) { _ = try OpenGraph.Locale(tag) }

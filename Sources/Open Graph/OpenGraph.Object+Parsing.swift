@@ -46,9 +46,14 @@ extension OpenGraph.Object.Reader {
         slot = value
     }
 
-    static func last<Item>(_ items: [Item], _ pair: OpenGraph.Pair) throws(OpenGraph.Error) -> Int {
-        guard let index = items.indices.last else { throw .orphan(pair.property) }
-        return index
+    static func last<Item>(
+        _ items: inout [Item],
+        _ pair: OpenGraph.Pair,
+        _ change: (inout Item) throws(OpenGraph.Error) -> Void
+    ) throws(OpenGraph.Error) {
+        guard var item = items.popLast() else { throw .orphan(pair.property) }
+        try change(&item)
+        items.append(item)
     }
 
     mutating func read(_ pair: OpenGraph.Pair) throws(OpenGraph.Error) {
@@ -89,54 +94,43 @@ extension OpenGraph.Object.Reader {
             images.append(OpenGraph.Image(try Self.uri(p)))
 
         case "og:image:secure_url":
-            let i = try Self.last(images, p)
-            try Self.set(&images[i].secureURL, try Self.uri(p), p)
+            try Self.last(&images, p) { item throws(OpenGraph.Error) in try Self.set(&item.secureURL, try Self.uri(p), p) }
 
         case "og:image:type":
-            let i = try Self.last(images, p)
-            try Self.set(&images[i].type, try Self.contentType(p), p)
+            try Self.last(&images, p) { item throws(OpenGraph.Error) in try Self.set(&item.type, try Self.contentType(p), p) }
 
         case "og:image:width":
-            let i = try Self.last(images, p)
-            try Self.set(&images[i].width, try Self.cardinal(p), p)
+            try Self.last(&images, p) { item throws(OpenGraph.Error) in try Self.set(&item.width, try Self.cardinal(p), p) }
 
         case "og:image:height":
-            let i = try Self.last(images, p)
-            try Self.set(&images[i].height, try Self.cardinal(p), p)
+            try Self.last(&images, p) { item throws(OpenGraph.Error) in try Self.set(&item.height, try Self.cardinal(p), p) }
 
         case "og:image:alt":
-            let i = try Self.last(images, p)
-            try Self.set(&images[i].alt, p.content, p)
+            try Self.last(&images, p) { item throws(OpenGraph.Error) in try Self.set(&item.alt, p.content, p) }
 
         case "og:audio", "og:audio:url":
             audio.append(OpenGraph.Audio(try Self.uri(p)))
 
         case "og:audio:secure_url":
-            let i = try Self.last(audio, p)
-            try Self.set(&audio[i].secureURL, try Self.uri(p), p)
+            try Self.last(&audio, p) { item throws(OpenGraph.Error) in try Self.set(&item.secureURL, try Self.uri(p), p) }
 
         case "og:audio:type":
-            let i = try Self.last(audio, p)
-            try Self.set(&audio[i].type, try Self.contentType(p), p)
+            try Self.last(&audio, p) { item throws(OpenGraph.Error) in try Self.set(&item.type, try Self.contentType(p), p) }
 
         case "og:video", "og:video:url":
             videos.append(OpenGraph.Video(try Self.uri(p)))
 
         case "og:video:secure_url":
-            let i = try Self.last(videos, p)
-            try Self.set(&videos[i].secureURL, try Self.uri(p), p)
+            try Self.last(&videos, p) { item throws(OpenGraph.Error) in try Self.set(&item.secureURL, try Self.uri(p), p) }
 
         case "og:video:type":
-            let i = try Self.last(videos, p)
-            try Self.set(&videos[i].type, try Self.contentType(p), p)
+            try Self.last(&videos, p) { item throws(OpenGraph.Error) in try Self.set(&item.type, try Self.contentType(p), p) }
 
         case "og:video:width":
-            let i = try Self.last(videos, p)
-            try Self.set(&videos[i].width, try Self.cardinal(p), p)
+            try Self.last(&videos, p) { item throws(OpenGraph.Error) in try Self.set(&item.width, try Self.cardinal(p), p) }
 
         case "og:video:height":
-            let i = try Self.last(videos, p)
-            try Self.set(&videos[i].height, try Self.cardinal(p), p)
+            try Self.last(&videos, p) { item throws(OpenGraph.Error) in try Self.set(&item.height, try Self.cardinal(p), p) }
 
         default:
             try readKind(p)
@@ -261,9 +255,7 @@ extension OpenGraph.Object.Reader {
     }
 
     static func cardinal(_ p: OpenGraph.Pair) throws(OpenGraph.Error) -> Cardinal {
-        guard !p.content.isEmpty, p.content.utf8.allSatisfy({ (0x30...0x39).contains($0) }),
-            let value = UInt(p.content)
-        else { throw invalid(p) }
-        return Cardinal(value)
+        guard let value = Cardinal(p.content) else { throw invalid(p) }
+        return value
     }
 }

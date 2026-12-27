@@ -250,3 +250,193 @@ extension `OpenGraph.Object Tests`.Test.`Edge Case` {
         #expect(object.pairs == `OpenGraph.Object Tests`.pairs(list.dropLast()))
     }
 }
+
+extension `OpenGraph.Object Tests` {
+    static let single: [(String, String)] = [
+        ("og:description", "D"),
+        ("og:determiner", "an"),
+        ("og:locale", "en_GB"),
+        ("og:site_name", "S"),
+    ]
+
+    static let structured: [(String, [(String, String)])] = [
+        (
+            "og:image",
+            [
+                ("og:image:secure_url", "https://example.com/s.png"),
+                ("og:image:type", "image/png"),
+                ("og:image:width", "400"),
+                ("og:image:height", "300"),
+                ("og:image:alt", "A"),
+            ]
+        ),
+        (
+            "og:audio",
+            [
+                ("og:audio:secure_url", "https://example.com/s.mp3"),
+                ("og:audio:type", "audio/mpeg"),
+            ]
+        ),
+        (
+            "og:video",
+            [
+                ("og:video:secure_url", "https://example.com/s.mp4"),
+                ("og:video:type", "video/mp4"),
+                ("og:video:width", "640"),
+                ("og:video:height", "480"),
+            ]
+        ),
+    ]
+
+    static let kinds: [(String, [(String, String)])] = [
+        (
+            "article",
+            [
+                ("article:published_time", "2026-11-30T09:15:00Z"),
+                ("article:modified_time", "2026-12-01T09:15:00Z"),
+                ("article:expiration_time", "2027-11-30T09:15:00Z"),
+                ("article:section", "Technology"),
+            ]
+        ),
+        (
+            "book",
+            [
+                ("book:isbn", "978-3-16-148410-0"),
+                ("book:release_date", "1843-09-01T00:00:00Z"),
+            ]
+        ),
+        (
+            "profile",
+            [
+                ("profile:first_name", "Ada"),
+                ("profile:last_name", "Lovelace"),
+                ("profile:username", "ada"),
+                ("profile:gender", "female"),
+            ]
+        ),
+    ]
+
+    static func page(_ kind: String, _ rest: [(String, String)] = []) -> [(String, String)] {
+        [("og:title", "T"), ("og:type", kind), ("og:image", "https://example.com/a.png"), ("og:url", "https://example.com/")]
+            + rest
+    }
+
+    static func written(_ list: [(String, String)]) throws(OpenGraph.Error) -> [OpenGraph.Pair] {
+        try OpenGraph.Object(pairs: pairs(list)).pairs
+    }
+}
+
+extension `OpenGraph.Object Tests`.Test.Unit {
+
+    typealias Pages = `OpenGraph.Object Tests`
+
+    @Test
+    func `every property of a page reads and is written in the order of the protocol`() throws {
+        let image = Pages.structured[0].1
+        let list =
+            [("og:title", "T"), ("og:type", "website"), ("og:image", "https://example.com/a.png")] + image
+            + [("og:url", "https://example.com/")] + Pages.single.dropLast()
+            + [("og:locale:alternate", "fr_FR"), ("og:locale:alternate", "nl"), ("og:site_name", "S")]
+            + [("og:audio", "https://example.com/a.mp3")] + Pages.structured[1].1
+            + [("og:video", "https://example.com/a.mp4")] + Pages.structured[2].1
+        #expect(try Pages.written(list) == Pages.pairs(list))
+    }
+
+    @Test
+    func `every property of an article, a book and a profile reads and is written`() throws {
+        let article =
+            Pages.kinds[0].1.filter { $0.0 != "article:section" }
+            + [("article:author", "https://example.com/ada"), ("article:section", "Technology"), ("article:tag", "swift")]
+        let book = [("book:author", "https://example.com/ada")] + Pages.kinds[1].1 + [("book:tag", "engines")]
+        for (kind, rest) in [("article", article), ("book", book), ("profile", Pages.kinds[2].1)] {
+            #expect(try Pages.written(Pages.page(kind, rest)) == Pages.pairs(Pages.page(kind, rest)))
+        }
+    }
+
+    @Test
+    func `the url form of a structured property starts it as its short form does`() throws {
+        for property in ["og:image", "og:audio", "og:video"] {
+            let short = Pages.page("website", [(property, "https://example.com/b")])
+            let long = Pages.page("website", [(property + ":url", "https://example.com/b")])
+            #expect(try Pages.written(long) == Pages.written(short))
+        }
+    }
+
+    @Test
+    func `the properties of a kind are skipped on a page of another kind`() throws {
+        for (kind, properties) in Pages.kinds {
+            #expect(try Pages.written(Pages.page("website", properties)) == Pages.pairs(Pages.page("website")))
+            #expect(try Pages.written(Pages.page(kind, properties)) == Pages.pairs(Pages.page(kind, properties)))
+        }
+    }
+
+    @Test(arguments: [("a", OpenGraph.Determiner.a), ("an", .an), ("the", .the), ("", .blank), ("auto", .auto)])
+    func `a determiner reads and writes its word`(_ word: String, _ determiner: OpenGraph.Determiner) {
+        #expect(OpenGraph.Determiner(word) == determiner)
+        #expect(determiner.description == word)
+    }
+
+    @Test(arguments: [("male", OpenGraph.Profile.Gender.male), ("female", .female)])
+    func `a gender reads and writes its word`(_ word: String, _ gender: OpenGraph.Profile.Gender) {
+        #expect(OpenGraph.Profile.Gender(word) == gender)
+        #expect(gender.description == word)
+    }
+}
+
+extension `OpenGraph.Object Tests`.Test.`Edge Case` {
+
+    typealias Pages = `OpenGraph.Object Tests`
+
+    @Test
+    func `a second value of each single property is refused`() {
+        for (property, content) in Pages.basic where property != "og:image" {
+            #expect(Pages.refusal(Pages.basic + [(property, content)]) == .duplicate(property))
+        }
+        for (property, content) in Pages.single {
+            #expect(Pages.refusal(Pages.page("website", [(property, content), (property, content)])) == .duplicate(property))
+        }
+        for (owner, properties) in Pages.structured {
+            for (property, content) in properties {
+                let rest = [(owner, "https://example.com/b"), (property, content), (property, content)]
+                #expect(Pages.refusal(Pages.page("website", rest)) == .duplicate(property))
+            }
+        }
+        for (kind, properties) in Pages.kinds {
+            for (property, content) in properties {
+                #expect(Pages.refusal(Pages.page(kind, [(property, content), (property, content)])) == .duplicate(property))
+            }
+        }
+    }
+
+    @Test
+    func `each structured property before the thing it describes is refused`() {
+        for (_, properties) in Pages.structured {
+            for (property, content) in properties {
+                #expect(Pages.refusal([(property, content)] + Pages.basic) == .orphan(property))
+            }
+        }
+    }
+
+    @Test(arguments: [
+        ("website", "og:image", "a b"),
+        ("website", "og:image:secure_url", "a b"),
+        ("website", "og:audio", "a b"),
+        ("website", "og:video", "a b"),
+        ("website", "og:locale:alternate", "en-US"),
+        ("website", "og:image:width", "18446744073709551616"),
+        ("article", "article:published_time", "yesterday"),
+        ("article", "article:author", "a b"),
+        ("book", "book:author", "a b"),
+        ("book", "book:release_date", "1843"),
+        ("profile", "profile:gender", "other"),
+    ])
+    func `a content without the form of its property is refused on each kind of page`(
+        _ kind: String,
+        _ property: String,
+        _ content: String
+    ) {
+        #expect(
+            Pages.refusal(Pages.page(kind, [(property, content)])) == .invalid(property: property, content: content)
+        )
+    }
+}
